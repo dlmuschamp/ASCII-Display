@@ -3,3 +3,8 @@
 
 # Ignore local MP4s for testing 
 *.mp4
+
+# Other Media
+*.pdf
+*.jpg 
+*.raw

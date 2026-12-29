@@ -4,6 +4,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+static const char lowContrastRamp[] = " .:-=+*#%@";
+static const size_t lowContrastLen = sizeof(lowContrastRamp) - 1;
+
+static const char highContrastRamp[] = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+static const size_t highContrastLen = sizeof(highContrastRamp) - 1;
+
 int readRawFrame(Grid* g, const char* path)
 {
     if (!g || !g->grid_cells) {
@@ -49,7 +55,8 @@ int readRawFrame(Grid* g, const char* path)
     // but since I have access to g->grid_cells directly, im just going to index
     // it directly
     for (size_t i = 0; i < bytes_read; i++) {
-        g->grid_cells[i] = (pixels[i] < 128) ? ' ' : '#';
+        uint8_t brightnessIdx = (size_t)pixels[i] * lowContrastLen / 256;
+        g->grid_cells[i] = lowContrastRamp[brightnessIdx];
     }
 
     fclose(fp);

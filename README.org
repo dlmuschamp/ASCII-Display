@@ -1,13 +1,24 @@
 #+TITLE: README
 #+AUTHOR: Damian Muschamp
 
+* ASCII Display Project
+  #+CAPTION: Sample Screenshots from initial testing (size 14 font in kitty terminal)
+  [[./refs/BAD_APPLE_ASCII.png]]
+
 * Summary
   A small project written in C that will display a given frame in the terminal using only ascii characters.
-  [[./refs/BAD_APPLE_ASCII.png]]
+  #+CAPTION: Original Bad Apple Screenshot
   [[./refs/BAD_APPLE_ORIGINAL.png]]
 * Scope 
 ** Initial Scope
-   Will aim to display some grayscale, pre-generated frames to the terminal (kitty) using only ascii characters.
+   Display a grayscale, pre-generated frame to the (kitty) terminal using only ascii characters.
 ** Future Directions/Extensions
-   - Ideally display frames with RGB in 8-bit or 16-bit color depth.
-   - Display ascii frames from YouTube video streams.
+  - Ideally display frames with RGB in 3-bit color depth.
+  - Procedurally generate frames from a YouTube video stream using ffmpeg.
+  - Increase ascii art resolution by temporarily lowering font size of the terminal while program is active.
+  - Extract embedded captions from video stream using ffmpeg and display it over the video directly.
+** Timeline 
+   - Dec 29: First Bad Apple Frame Test
+   - Dec 28-29: Wrote source headers and implementation
+   - Dec 28: Wrote grid headers and implementation
+   - Dec 28: init commit

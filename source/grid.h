@@ -1,19 +1,20 @@
 #ifndef GRID_H
-#define GRID_H 
+#define GRID_H
 
 #include <stddef.h>
 #include <sys/ioctl.h>
 
 typedef struct {
-    size_t grid_rows;
-    size_t grid_cols;
-    size_t total_cells;
-    // use iovec to handle the \n and keep the rest of this implementatoin clean 
-    char *grid_cells;
+  size_t grid_rows;
+  size_t grid_cols;
+  size_t total_cells;
+  // use iovec to handle the \n and keep the rest of this implementatoin clean
+  char *grid_cells;
 } Grid;
 
 /**
- * @brief Allocates a grid struct on the heap. 0-Indexed. Stores the entire grid as a 1D char*.
+ * @brief Allocates a grid struct on the heap. 0-Indexed. Stores the entire grid
+ * as a 1D char*.
  *
  * @param ws current terminal dimensions
  * @return pointer to grid object
@@ -37,7 +38,8 @@ void grid_destroy(Grid *g);
 void fillRow(Grid *g, size_t r, const char c);
 
 /**
- * @brief Fills in each cell within the given column with the provided character c.
+ * @brief Fills in each cell within the given column with the provided character
+ * c.
  *
  * @param g not null
  * @param col within bounds of the grid
@@ -45,21 +47,22 @@ void fillRow(Grid *g, size_t r, const char c);
  */
 void fillCol(Grid *g, size_t col, const char c);
 
-
 /**
- * @brief Converts a 2D array index [row][col] into a 1D array index when interacting with the grid's cells.
+ * @brief Converts a 2D array index [row][col] into a 1D array index when
+ * interacting with the grid's cells.
  *
  * @param g not null
  * @param r within grid bounds
  * @param c within grid bounds
  * @return 1D index equivalent
  */
-static inline size_t grid_idx (Grid *g, size_t r, size_t c) {
-    return (r * g->grid_cols) + c;
+static inline size_t grid_idx_1D(Grid *g, size_t r, size_t c) {
+  return (r * g->grid_cols) + c;
 }
 
 /**
- * @brief Fills the value of the grid at position [row][col] with the provided character c.
+ * @brief Fills the value of the grid at position [row][col] with the provided
+ * character c.
  *
  * @param g not null
  * @param row within grid
@@ -69,7 +72,7 @@ static inline size_t grid_idx (Grid *g, size_t r, size_t c) {
 void fillPos(Grid *g, size_t row, size_t col, const char c);
 
 /**
- * @brief Fills in the border of the grid with the provided character. 
+ * @brief Fills in the border of the grid with the provided character.
  *
  * @param g not null
  * @param r within bounds of the grid
@@ -78,7 +81,8 @@ void fillPos(Grid *g, size_t row, size_t col, const char c);
 void createBorder(Grid *g, const char c);
 
 /**
- * @brief Prints out the grid cells. NOT FOR FINAL IMPLEMENTATION JUST FOR TESTING
+ * @brief Prints out the grid cells. NOT FOR FINAL IMPLEMENTATION JUST FOR
+ * TESTING
  *
  * @param g not null
  */

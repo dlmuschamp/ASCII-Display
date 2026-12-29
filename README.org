@@ -1,11 +1,13 @@
 #+TITLE: README
 #+AUTHOR: Damian Muschamp
 
-* Summary 
-  A small ascii-art project written in C that will display a given frame in the terminal.
+* Summary
+  A small project written in C that will display a given frame in the terminal using only ascii characters.
+  [[./refs/BAD_APPLE_ASCII.png]]
+  [[./refs/BAD_APPLE_ORIGINAL.png]]
 * Scope 
 ** Initial Scope
-   Will aim to display some grayscale, pre-generated frames to the terminal (kitty) using only ascii characters 
+   Will aim to display some grayscale, pre-generated frames to the terminal (kitty) using only ascii characters.
 ** Future Directions/Extensions
    - Ideally display frames with RGB in 8-bit or 16-bit color depth.
    - Display ascii frames from YouTube video streams.

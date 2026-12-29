@@ -1,0 +1,11 @@
+#+TITLE: README
+#+AUTHOR: Damian Muschamp
+
+* Summary 
+  A small ascii-art project written in C that will display a given frame in the terminal.
+* Scope 
+** Initial Scope
+   Will aim to display some grayscale, pre-generated frames to the terminal (kitty) using only ascii characters 
+** Future Directions/Extensions
+   - Ideally display frames with RGB in 8-bit or 16-bit color depth.
+   - Display ascii frames from YouTube video streams.

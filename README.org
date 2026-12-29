@@ -2,18 +2,16 @@
 #+AUTHOR: Damian Muschamp
 
 * ASCII Display Project
+  A small project written in C that will display a given frame in the terminal using only ascii characters.
 
   #+CAPTION: Me! (size 7 font) using a brightness ramp
   [[./refs/Damian_ASCII.png]]
+  Photo of Me! (size 7 font) using a brightness ramp
 
   #+CAPTION: Bad Apple Frame from initial testing (size 14 font in kitty terminal)
   [[./refs/BAD_APPLE_ASCII.png]]
+  Initial Bad Apple Test frame (size 14 font in kitty terminal)
 
-
-* Summary
-  A small project written in C that will display a given frame in the terminal using only ascii characters.
-  #+CAPTION: Original Bad Apple Screenshot
-  [[./refs/BAD_APPLE_ORIGINAL.png]]
 * Scope 
 ** Initial Scope
    Display a grayscale, pre-generated frame to the (kitty) terminal using only ascii characters.

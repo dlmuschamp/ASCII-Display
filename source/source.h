@@ -12,6 +12,6 @@
  * @param g not null
  * $ return -1 on failure, 0 on success.
  */
-int readRawFrame(Grid *g, const char *path);
+int readRawFrame(Grid* g, const char* path);
 
 #endif // !SOURCE_H

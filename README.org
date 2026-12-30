@@ -4,25 +4,31 @@
 * ASCII Display Project
   A small project written in C that will display a given frame in the terminal using only ascii characters.
 
-  #+CAPTION: Me! (size 7 font) using a brightness ramp
-  [[./refs/Damian_ASCII.png]]
-  Photo of Me! (size 7 font) using a brightness ramp
+  #+CAPTION: Bad Apple Screenshot after implementing brightness ramps and ffmpeg integration
+  [[./refs/BAD_APPLE_ASCII_BRIGHTNESS_RAMP.png]]
+  Second Bad Apple Test (Size 12 font in kitty terminal)
 
-  #+CAPTION: Bad Apple Frame from initial testing (size 14 font in kitty terminal)
+  #+CAPTION: Bad Apple Screenshot from initial testing (size 14 font in kitty terminal)
   [[./refs/BAD_APPLE_ASCII.png]]
-  Initial Bad Apple Test frame (size 14 font in kitty terminal)
+  Initial Bad Apple Test (size 14 font in kitty terminal)
 
 * Scope 
+** Current Scope
+   Displays a gray scale varying "brightness", procedurally generated frame (via ffmpeg) to the terminal 
 ** Initial Scope
-   Display a grayscale, pre-generated frame to the (kitty) terminal using only ascii characters.
+   Display a gray scale, single "brightness", pre-generated frame to the terminal using only ASCII characters.
 ** Future Directions/Extensions
-  - Ideally display frames with RGB in 3-bit color depth.
-  - Procedurally generate frames from a YouTube video stream using ffmpeg.
-  - Increase ascii art resolution by temporarily lowering font size of the terminal while program is active.
-  - Extract embedded captions from video stream using ffmpeg and display it over the video directly.
+   - Ideally display frames with RGB in 3-bit color depth.
+   - Procedurally generate frames from a YouTube video stream using ffmpeg.
+   - Increase ascii art resolution by temporarily lowering font size of the terminal while program is active.
+   - Extract embedded captions from video stream using ffmpeg and display it over the video directly.
 ** Timeline 
-   - Dec 29: First Headshot Test and brightness ramps
-   - Dec 29: First Bad Apple Frame Test
-   - Dec 28-29: Wrote source headers and implementation
-   - Dec 28: Wrote grid headers and implementation
-   - Dec 28: init commit 
+   - Dec 30: Built (non-streaming) ffmpeg to frame pixel buffer integration
+     - Because of the refactor to using Grids and Frames separately, I can now generate a grid output such that is guaranteed to fit the terminal dimensions regardless of initial media dimensions.
+   - Dec 30: Split Grid and Frame into two separate objects for better modularity.
+     - Purpose is to separate reading raw binary data from the selected media from displaying it so I can create modular filters without changing the final display pipeline.
+   - Dec 29: First brightness ramp test
+     - Dec 29: First Bad Apple test (grayscale, uniform ascii "brightness")
+     - Dec 28-29: Wrote source headers and implementation
+     - Dec 28: Wrote grid headers and implementation
+     - Dec 28: init commit

@@ -1,10 +1,10 @@
 # Will add scratch work back if relevant
 *.rnote
 
-# Ignore local MP4s for testing 
+# Ignore local MP4s for testing
 *.mp4
 
 # Other Media
 *.pdf
-*.jpg 
+*.jpg
 *.raw

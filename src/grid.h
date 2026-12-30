@@ -1,3 +1,13 @@
+/**
+ * @file grid.h
+ * @brief Grid manager that stores grid "pixels" as a char* on the heap and
+ * information about the grid dimensions.
+ *
+ * Provides the Grid struct, functions to create/destroy the grid object on the
+ * heap, fill grid rows, columns, specific position 2D positions, and create
+ * grid borders with a given character.
+ *
+ */
 #ifndef GRID_H
 #define GRID_H
 
@@ -5,11 +15,13 @@
 #include <sys/ioctl.h>
 
 typedef struct {
-  size_t grid_rows;
-  size_t grid_cols;
-  size_t total_cells;
-  // use iovec to handle the \n and keep the rest of this implementatoin clean
-  char *grid_cells;
+        size_t grid_rows;
+        size_t grid_cols;
+        size_t expected_bytes;
+        size_t total_cells;
+        // use iovec to handle the \n and keep the rest of this implementatoin
+        // clean
+        char *grid_cells;
 } Grid;
 
 /**
@@ -57,7 +69,7 @@ void fillCol(Grid *g, size_t col, const char c);
  * @return 1D index equivalent
  */
 static inline size_t grid_idx_1D(Grid *g, size_t r, size_t c) {
-  return (r * g->grid_cols) + c;
+        return (r * g->grid_cols) + c;
 }
 
 /**
@@ -88,4 +100,4 @@ void createBorder(Grid *g, const char c);
  */
 void printGridCells(Grid *g);
 
-#endif
+#endif //! GRID_H

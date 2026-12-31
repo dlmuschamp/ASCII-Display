@@ -1,0 +1,66 @@
+#+TITLE: ASCII Display intro showcase
+
+* Best picks
+- Boondocks: Riley ink portrait at 24.32s, strongest contrast and cleanest outline.
+- Boondocks: Freeman brothers at 31.36s, both characters in one frame.
+- Cowboy Bebop: title at 87.17s, clearest lettering.
+- Evangelion: Unit-01 at 66.96s and Shinji eyes at 55.61s.
+- Bad Apple: crystal wings at 52.48s.
+
+[[file:gallery.png]]
+
+* Capture notes
+Captured December 31, 2026 from the existing local media files using the existing
+=bin/ascii_display= executable, without changing the renderer or its brightness ramp.
+Each source frame was extracted at full resolution with ffmpeg, then passed as a
+still image through the actual toy for stable, tear-free capture. These are real
+1920x1200 fullscreen Kitty screenshots taken with grim, not simulated ASCII images.
+No audio was played or included. No source-image contrast filters were applied.
+
+Session-only Kitty settings: IBM Plex Mono Bold, 10pt, cell_height -2px,
+foreground #ffffff, background #080808, opacity 1, padding 12.
+Existing terminal configuration and all pre-existing source edits were left alone.
+
+* Screenshots
+
+** boondocks_intro: riley-ink (24.32s)
+[[file:../boondocks/boondocks-riley-black-and-white-portrait.png]]
+
+** boondocks_intro: freeman-brothers (31.36s)
+[[file:../boondocks/boondocks-huey-and-riley-freeman.png]]
+
+** boondocks_intro: huey-mugshot (5.29s)
+[[file:../boondocks/boondocks-huey-freeman-mugshot.png]]
+
+** boondocks_intro: riley-mugshot (12.33s)
+[[file:../boondocks/boondocks-riley-freeman-mugshot.png]]
+
+** boondocks_intro: huey-sword (3.88s)
+[[file:../boondocks/boondocks-huey-katana-pose.png]]
+
+** cowboy_bebop: title (87.17s)
+[[file:../cowboy-bebop/cowboy-bebop-opening-title-card.png]]
+
+** cowboy_bebop: spike (17.81s)
+[[file:../cowboy-bebop/cowboy-bebop-spike-spiegel-portrait.png]]
+
+** cowboy_bebop: faye (25.31s)
+[[file:../cowboy-bebop/cowboy-bebop-faye-valentine-portrait.png]]
+
+** nge_intro: unit-01 (66.96s)
+[[file:../evangelion/evangelion-unit-01-glowing-eyes.png]]
+
+** nge_intro: shinji (55.61s)
+[[file:../evangelion/evangelion-shinji-ikari-eyes-closeup.png]]
+
+** nge_intro: title (21.56s)
+[[file:../evangelion/evangelion-opening-title-card.png]]
+
+** bad_apple: crystal-wings (52.48s)
+[[file:../bad-apple/bad-apple-flandre-crystal-wings.png]]
+
+** bad_apple: scythe (75.30s)
+[[file:../bad-apple/bad-apple-komachi-scythe-silhouette.png]]
+
+** bad_apple: violin (116.38s)
+[[file:../bad-apple/bad-apple-violinist-silhouette.png]]

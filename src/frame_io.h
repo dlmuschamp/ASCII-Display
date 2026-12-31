@@ -33,7 +33,7 @@ typedef struct {
  * @brief loads a binary frame into the grid cells by assigning the values in
  * the grid as unsigned 8-bit integers.
  *
- * @param g not null
+ * @param g NOT NULL
  * @return 0 on success, -1 on failure
  */
 int frame_map_to_grid(const Frame *f, Grid *g);
@@ -50,7 +50,7 @@ Frame *frame_create(const struct winsize *ws);
 /**
  * @brief frees the memory associated with the current frame
  *
- * @param f not null
+ * @param f NOT NULL
  */
 void frame_destroy(Frame *f);
 
@@ -58,10 +58,37 @@ void frame_destroy(Frame *f);
  * @brief given a filepath, read the raw binary data into the frame pixel buffer
  * using ffmpeg
  *
- * @param f not null
+ * @param f NOT NULL
  * @param path filepath to an mp4 (for now will add other toggles maybe)
  * @return 0 on success, -1 on failure
  */
 int frame_read(Frame *f, const char *path);
+
+/**
+ * @brief generates a ffmpeg query containing the current frame dimensions, and
+ * opens a stream using that query
+ *
+ * @param f NOT NULL
+ * @param path NOT NULL
+ * @return stream on success, NULL on failure
+ */
+FILE *frame_stream_open(const Frame *f, const char *path);
+
+/**
+ * @brief reads the ffmpeg stream into the frame's pixel buffer
+ *
+ * @param ffmpeg_stream NOT NULL
+ * @param stream NOT NULL
+ * @return 1 on full frame, 0 on clean EOF, -1 on error or truncated
+ */
+int frame_stream_read(Frame *f, FILE *ffmpeg_stream_stream);
+
+/**
+ * @brief closes the ffmpeg stream
+ *
+ * @param ffmpeg_stream NOT NULL
+ * @return 0 on success, -1 on failure
+ */
+int frame_stream_close(FILE *ffmpeg_stream);
 
 #endif // !FRAME_IO_H

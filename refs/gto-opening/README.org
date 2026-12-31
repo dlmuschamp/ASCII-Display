@@ -1,0 +1,96 @@
+#+TITLE: GTO opening ASCII showcase
+
+* Gallery
+Twenty-one selected frames from the opening, excluding the uploader outro.
+[[file:gto-opening-gallery.png]]
+
+* Best picks
+- 09.62s: Onizuka in the checkerboard room.
+- 31.80s: Onizuka overhead portrait.
+- 45.12s: Woman in sunglasses, strong facial silhouette.
+- 59.91s: Onizuka on the motorcycle, front view.
+- 62.87s: Cigarette profile closeup, clean black-and-white shapes.
+- 68.79s: Onizuka with hands behind his head against horizontal stripes.
+
+The graffiti and final red title card are retained for completeness but
+translate less brightly into the toy's unchanged grayscale ramp.
+
+* Capture notes
+Captured December 31, 2026 from YouTube video ID =2JGl6UzfPkE=.
+Downloaded using yt-dlp video-only selection and MP4 remuxing to
+=media/gto_opening.mp4=. The local file contains 1920x1080 AV1 video
+and no audio stream. The MP4 is ignored by Git.
+
+Each full-resolution source frame was passed through the existing
+=bin/ascii_display= executable. These are actual 1920x1200 fullscreen
+Kitty screenshots captured with grim, not simulated ASCII images.
+No renderer changes or source contrast filters were applied.
+
+Session-only Kitty settings: IBM Plex Mono Bold, 10pt, cell_height -2px,
+foreground #ffffff, background #080808, opacity 1, padding 12.
+Temporary candidate frames and capture scripts were removed after verification.
+
+* Shots
+
+** 9.62s: Onizuka checkerboard room
+[[file:gto-onizuka-checkerboard-room-09.62s.png]]
+
+** 18.49s: Onizuka rooftop rest
+[[file:gto-onizuka-rooftop-rest-18.49s.png]]
+
+** 28.85s: Onizuka overhead stare
+[[file:gto-onizuka-overhead-stare-28.85s.png]]
+
+** 31.80s: Onizuka overhead portrait
+[[file:gto-onizuka-overhead-portrait-31.80s.png]]
+
+** 33.28s: Love and peace mural closeup
+[[file:gto-love-and-peace-mural-closeup-33.28s.png]]
+
+** 37.72s: Onizuka love and peace mural
+[[file:gto-onizuka-love-and-peace-mural-37.72s.png]]
+
+** 43.64s: Ink silhouette panorama
+[[file:gto-ink-silhouette-panorama-43.64s.png]]
+
+** 45.12s: Woman in sunglasses
+[[file:gto-woman-in-sunglasses-45.12s.png]]
+
+** 49.56s: Great teacher onizuka graffiti
+[[file:gto-great-teacher-onizuka-graffiti-49.56s.png]]
+
+** 51.03s: Highway vanishing point
+[[file:gto-highway-vanishing-point-51.03s.png]]
+
+** 56.95s: Motorcycle wheelie silhouette
+[[file:gto-motorcycle-wheelie-silhouette-56.95s.png]]
+
+** 59.91s: Onizuka motorcycle front view
+[[file:gto-onizuka-motorcycle-front-view-59.91s.png]]
+
+** 62.87s: Cigarette profile closeup
+[[file:gto-cigarette-profile-closeup-62.87s.png]]
+
+** 67.31s: Onizuka name and long shadow
+[[file:gto-onizuka-name-and-long-shadow-67.31s.png]]
+
+** 68.79s: Onizuka hands behind head
+[[file:gto-onizuka-hands-behind-head-68.79s.png]]
+
+** 71.74s: Woman water reflection
+[[file:gto-woman-water-reflection-71.74s.png]]
+
+** 73.22s: Revolver closeup
+[[file:gto-revolver-closeup-73.22s.png]]
+
+** 76.18s: Onizuka target shirt closeup
+[[file:gto-onizuka-target-shirt-closeup-76.18s.png]]
+
+** 79.14s: Onizuka full body stance
+[[file:gto-onizuka-full-body-stance-79.14s.png]]
+
+** 83.58s: Onizuka raised arms pose
+[[file:gto-onizuka-raised-arms-pose-83.58s.png]]
+
+** 93.93s: Gto final title card
+[[file:gto-gto-final-title-card-93.93s.png]]

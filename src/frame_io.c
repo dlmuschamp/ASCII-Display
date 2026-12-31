@@ -11,13 +11,12 @@ static const char highContrastRamp[] =
     " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 static const size_t highContrastLen = sizeof(highContrastRamp) - 1;
 
-// TODO:: Make frame based stream after initial implementation
-
 #define FFMPEG_CMD                                                             \
-        "ffmpeg -hide_banner -loglevel error -nostdin -ss 00:01:40 -i '%s' "   \
+        "ffmpeg -hide_banner -loglevel error -nostdin -i '%s' "                \
         "-an -sn "                                                             \
-        "-frames:v 1 -vf "                                                     \
-        "\"format=gray,scale='max(1,min(%zu,trunc(%zu*dar*2)))':'max(1,min(%"  \
+        "-vf "                                                                 \
+        "\"format=gray,fps=30,scale='max(1,min(%zu,trunc(%zu*dar*2)))':'max("  \
+        "1,min(%"                                                              \
         "zu,"                                                                  \
         "trunc(%zu/(dar*2))))':flags=area,pad=%zu:%zu:(ow-iw)/2:(oh-ih)/"      \
         "2:black\" -f "                                                        \
@@ -105,7 +104,7 @@ int frame_read(Frame *f, const char *path) {
         // assume failure by default when writing goto
         int ret = -1;
         FILE *ffmpeg_stream = NULL;
-        char cmd[512]; // arbritary length
+        char cmd[1024]; // arbritary length
 
         int written =
             snprintf(cmd, sizeof(cmd), FFMPEG_CMD, path, f->width, f->height,
@@ -159,4 +158,88 @@ cleanup:
         }
 
         return ret;
+}
+
+FILE *frame_stream_open(const Frame *f, const char *path) {
+        if (!f || !path) {
+                fprintf(stderr, "Either Frame or path is null.\n");
+                return NULL;
+        }
+
+        FILE *ffmpeg_stream = NULL;
+        char cmd[1024]; // arbritary length
+
+        // create the ffmpeg command
+        int written =
+            snprintf(cmd, sizeof(cmd), FFMPEG_CMD, path, f->width, f->height,
+                     f->height, f->width, f->width, f->height);
+
+        if (written < 0 || (size_t)written >= sizeof(cmd)) {
+                fprintf(stderr, "Failed to build ffmpeg command.\n");
+                return NULL;
+        }
+
+        ffmpeg_stream = popen(cmd, "r");
+        if (!ffmpeg_stream) {
+                perror("opening ffmpeg stream");
+                return NULL;
+        }
+
+        return ffmpeg_stream;
+}
+
+// return 1 on full frame, 0 on clean EOF, -1 on error or truncated
+int frame_stream_read(Frame *f, FILE *ffmpeg_stream) {
+        if (!f || !f->pixel_buffer || !ffmpeg_stream) {
+                fprintf(
+                    stderr,
+                    "Either Frame, pixel buffer, or ffmpeg stream is null.\n");
+                return -1;
+        }
+
+        size_t ffmpeg_bytes_read =
+            fread(f->pixel_buffer, 1, f->expected_bytes, ffmpeg_stream);
+
+        if (ffmpeg_bytes_read == f->expected_bytes) {
+                return 1;
+        } else if (ffmpeg_bytes_read == 0 && feof(ffmpeg_stream) != 0) {
+                return 0;
+        } else if (ferror(ffmpeg_stream)) {
+                perror("fread");
+                return -1;
+        } else {
+                fprintf(stderr, "Short frame: read %zu bytes, expected %zu.\n",
+                        ffmpeg_bytes_read, f->expected_bytes);
+                return -1;
+        }
+}
+
+int frame_stream_close(FILE *ffmpeg_stream) {
+        if (!ffmpeg_stream) {
+                return 0;
+        }
+
+        int status = pclose(ffmpeg_stream);
+        if (status == -1) {
+                perror("pclose");
+                return -1;
+        }
+
+        if (WIFEXITED(status)) {
+                int code = WEXITSTATUS(status);
+                if (code == 0) {
+                        return 0;
+                }
+
+                fprintf(stderr, "ffmpeg exited with code: %d\n", code);
+        } else if (WIFSIGNALED(status)) {
+
+                fprintf(stderr, "ffmpeg killed by signal code: %d\n",
+                        WTERMSIG(status));
+        } else {
+                fprintf(stderr, "ffmpeg ended abnormally with status: %d\n",
+                        status);
+        }
+
+        return -1;
 }

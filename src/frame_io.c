@@ -4,8 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ROW_OFFSET 2 // account for the top and bottom
-
 static const char lowContrastRamp[] = " .:-=+*#%@";
 static const size_t lowContrastLen = sizeof(lowContrastRamp) - 1;
 
@@ -58,7 +56,7 @@ Frame *frame_create(const struct winsize *ws) {
                 return NULL;
         }
 
-        if (ws->ws_col == 0 || ws->ws_row <= ROW_OFFSET) {
+        if (ws->ws_col == 0 || ws->ws_row == 0) {
                 fprintf(stderr, "Invalid terminal dimensions. Either row or "
                                 "col has dimension of 0 or is too small.\n");
                 return NULL;
@@ -72,7 +70,7 @@ Frame *frame_create(const struct winsize *ws) {
 
         f->channels = 1; // will have this for now but change in the future
         f->width = ws->ws_col;
-        f->height = ws->ws_row - ROW_OFFSET;
+        f->height = ws->ws_row;
         f->total_pixels = f->width * f->height;
         f->expected_bytes = f->total_pixels * f->channels * sizeof(uint8_t);
 

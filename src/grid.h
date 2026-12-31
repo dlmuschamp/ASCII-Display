@@ -17,11 +17,11 @@
 typedef struct {
         size_t grid_rows;
         size_t grid_cols;
-        size_t expected_bytes;
         size_t total_cells;
-        // use iovec to handle the \n and keep the rest of this implementatoin
-        // clean
+        size_t expected_bytes;
         char *grid_cells;
+        size_t iov_count; // Going to be of length: (2 * grid.row) + 2
+        struct iovec *iov;
 } Grid;
 
 /**
@@ -47,7 +47,7 @@ void grid_destroy(Grid *g);
  * @param row within bounds of the grid
  * @param c ascii characters
  */
-void fillRow(Grid *g, size_t r, const char c);
+void grid_fill_row(Grid *g, size_t r, const char c);
 
 /**
  * @brief Fills in each cell within the given column with the provided character
@@ -57,7 +57,7 @@ void fillRow(Grid *g, size_t r, const char c);
  * @param col within bounds of the grid
  * @param c ascii characters
  */
-void fillCol(Grid *g, size_t col, const char c);
+void grid_fill_col(Grid *g, size_t col, const char c);
 
 /**
  * @brief Converts a 2D array index [row][col] into a 1D array index when
@@ -81,7 +81,7 @@ static inline size_t grid_idx_1D(Grid *g, size_t r, size_t c) {
  * @param col within grid
  * @param c ascii character
  */
-void fillPos(Grid *g, size_t row, size_t col, const char c);
+void grid_fill_position(Grid *g, size_t row, size_t col, const char c);
 
 /**
  * @brief Fills in the border of the grid with the provided character.
@@ -90,7 +90,7 @@ void fillPos(Grid *g, size_t row, size_t col, const char c);
  * @param r within bounds of the grid
  * @param c ascii characters
  */
-void createBorder(Grid *g, const char c);
+void grid_create_border(Grid *g, const char c);
 
 /**
  * @brief Prints out the grid cells. NOT FOR FINAL IMPLEMENTATION JUST FOR
@@ -98,6 +98,14 @@ void createBorder(Grid *g, const char c);
  *
  * @param g not null
  */
-void printGridCells(Grid *g);
+void grid_print_cells(Grid *g);
 
+/**
+ * @brief Renders the current grid by writing a header, each row, and a footer
+ * to STDOUT.
+ *
+ * @param g not null
+ * @return 0 on success, -1 on failure
+ */
+int grid_render(Grid *g);
 #endif //! GRID_H

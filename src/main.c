@@ -5,6 +5,8 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#define ROW_BUFFER 2 // Ensure we have room for our header and footer
+
 int main(int argc, char *argv[]) {
         // figure out dimensions of the terminal
 
@@ -26,6 +28,7 @@ int main(int argc, char *argv[]) {
                 perror("TIOCGWINSZ");
                 return EXIT_FAILURE;
         }
+        ws.ws_row -= ROW_BUFFER;
 
         Grid *g = grid_create(&ws);
         if (!g) {
@@ -47,7 +50,7 @@ int main(int argc, char *argv[]) {
         }
 
         frame_destroy(f);
-        printGridCells(g);
+        grid_render(g);
         grid_destroy(g);
         return EXIT_SUCCESS;
 }

@@ -8,3 +8,6 @@
 *.[pP][dD][fF]
 *.jpg
 *.raw
+
+# Local experiments and generated screenshot candidates
+/scratch/

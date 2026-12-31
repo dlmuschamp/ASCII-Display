@@ -43,7 +43,7 @@ void grid_destroy(Grid *g);
 /**
  * @brief Fills in each cell within the given row with the provided character c.
  *
- * @param g not null
+ * @param g NOT NULL
  * @param row within bounds of the grid
  * @param c ascii characters
  */
@@ -53,7 +53,7 @@ void grid_fill_row(Grid *g, size_t r, const char c);
  * @brief Fills in each cell within the given column with the provided character
  * c.
  *
- * @param g not null
+ * @param g NOT NULL
  * @param col within bounds of the grid
  * @param c ascii characters
  */
@@ -63,7 +63,7 @@ void grid_fill_col(Grid *g, size_t col, const char c);
  * @brief Converts a 2D array index [row][col] into a 1D array index when
  * interacting with the grid's cells.
  *
- * @param g not null
+ * @param g NOT NULL
  * @param r within grid bounds
  * @param c within grid bounds
  * @return 1D index equivalent
@@ -76,7 +76,7 @@ static inline size_t grid_idx_1D(Grid *g, size_t r, size_t c) {
  * @brief Fills the value of the grid at position [row][col] with the provided
  * character c.
  *
- * @param g not null
+ * @param g NOT NULL
  * @param row within grid
  * @param col within grid
  * @param c ascii character
@@ -86,7 +86,7 @@ void grid_fill_position(Grid *g, size_t row, size_t col, const char c);
 /**
  * @brief Fills in the border of the grid with the provided character.
  *
- * @param g not null
+ * @param g NOT NULL
  * @param r within bounds of the grid
  * @param c ascii characters
  */
@@ -96,7 +96,7 @@ void grid_create_border(Grid *g, const char c);
  * @brief Prints out the grid cells. NOT FOR FINAL IMPLEMENTATION JUST FOR
  * TESTING
  *
- * @param g not null
+ * @param g NOT NULL
  */
 void grid_print_cells(Grid *g);
 
@@ -104,7 +104,7 @@ void grid_print_cells(Grid *g);
  * @brief Renders the current grid by writing a header, each row, and a footer
  * to STDOUT.
  *
- * @param g not null
+ * @param g NOT NULL
  * @return 0 on success, -1 on failure
  */
 int grid_render(Grid *g);

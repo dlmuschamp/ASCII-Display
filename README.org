@@ -2,19 +2,40 @@
 #+AUTHOR: Damian Muschamp
 
 * ASCII Display Project
-  A small project written in C that will display a given frame in the terminal using only ascii characters.
+  A small project written in C that will display a given frame in the terminal using only ASCII characters. Image showcase below and in the ./refs/ directory.
+
+  #+CAPTION: Bad Apple Gray Scale Showcase
+  [[./refs/bad-apple/bad-apple-komachi-scythe-silhouette.png]]
+  Streamed Bad Apple Test 
+
+  #+CAPTION: Boondocks Gray Scale Showcase
+  [[./refs/boondocks/boondocks-riley-black-and-white-portrait.png]]
+  Streamed Boondocks Intro Test
+
+  #+CAPTION: Cowboy Bebop Gray Scale Showcase
+  [[./refs/cowboy-bebop/cowboy-bebop-spike-spiegel-portrait.png]]
+  Streamed Cowboy Bebop Intro Test
+
+  #+CAPTION: Neon Genesis Evangelion Gray Scale Showcase
+  [[./refs/evangelion/evangelion-shinji-ikari-eyes-closeup.png]]
+  Streamed Neon Genesis Evangelion Intro Test
+
+  #+CAPTION: GTO Gray Scale Showcase
+  [[./refs/gto-opening/gto-motorcycle-wheelie-silhouette-56.95s.png]]
+  [[./refs/gto-opening/gto-onizuka-hands-behind-head-68.79s.png]]
+  Streamed GTO Intro Test
 
   #+CAPTION: Bad Apple Screenshot after implementing brightness ramps and ffmpeg integration
-  [[./refs/BAD_APPLE_ASCII_BRIGHTNESS_RAMP.png]]
+  [[./refs/bad-apple/early-tests/BAD_APPLE_ASCII_BRIGHTNESS_RAMP.png]]
   Second Bad Apple Test (Size 12 font in kitty terminal)
 
   #+CAPTION: Bad Apple Screenshot from initial testing (size 14 font in kitty terminal)
-  [[./refs/BAD_APPLE_ASCII.png]]
+  [[./refs/bad-apple/early-tests/BAD_APPLE_ASCII.png]]
   Initial Bad Apple Test (size 14 font in kitty terminal)
 
 * Scope 
 ** Current Scope
-   Displays a gray scale varying "brightness", procedurally generated frame (via ffmpeg) to the terminal 
+   Displays gray scale, varying "brightness", streamed from live ffmpeg generated frames to the terminal when given any mp4. 
 ** Initial Scope
    Display a gray scale, single "brightness", pre-generated frame to the terminal using only ASCII characters.
 ** Future Directions/Extensions
@@ -23,12 +44,13 @@
    - Increase ascii art resolution by temporarily lowering font size of the terminal while program is active.
    - Extract embedded captions from video stream using ffmpeg and display it over the video directly.
 ** Timeline 
-   - Dec 30: Built (non-streaming) ffmpeg to frame pixel buffer integration
+   - Dec 30: Built and tested full streaming ffmpeg to terminal pipeline.
+     - Dec 30: Built (non-streaming) ffmpeg to frame pixel buffer integration
      - Because of the refactor to using Grids and Frames separately, I can now generate a grid output such that is guaranteed to fit the terminal dimensions regardless of initial media dimensions.
    - Dec 30: Split Grid and Frame into two separate objects for better modularity.
      - Purpose is to separate reading raw binary data from the selected media from displaying it so I can create modular filters without changing the final display pipeline.
    - Dec 29: First brightness ramp test
-     - Dec 29: First Bad Apple test (grayscale, uniform ascii "brightness")
-     - Dec 28-29: Wrote source headers and implementation
-     - Dec 28: Wrote grid headers and implementation
-     - Dec 28: init commit
+         - Dec 29: First Bad Apple test (grayscale, uniform ascii "brightness")
+   - Dec 28-29: Wrote source headers and implementation
+        - Dec 28: Wrote grid headers and implementation
+          - Dec 28: init commit

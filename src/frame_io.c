@@ -22,14 +22,14 @@ static const size_t highContrastLen = sizeof(highContrastRamp) - 1;
         "2:black\" -f "                                                        \
         "rawvideo -"
 
-int frame_map_to_grid(const Frame *f, Grid *g) {
-        if (!g || !g->grid_cells || !f || !f->pixel_buffer) {
-                fprintf(stderr, "Grid, grid cells, or path is null.\n");
+int frame_map_to_screen(const Frame *f, screen *s) {
+        if (!s || !s->screen_cells || !f || !f->pixel_buffer) {
+                fprintf(stderr, "screen, screen cells, or path is null.\n");
                 return -1;
         }
 
-        if (f->width != g->grid_cols || f->height != g->grid_rows) {
-                fprintf(stderr, "Frame and grid dimensions do not match.\n");
+        if (f->width != s->screen_cols || f->height != s->screen_rows) {
+                fprintf(stderr, "Frame and screen dimensions do not match.\n");
                 return -1;
         }
 
@@ -42,7 +42,7 @@ int frame_map_to_grid(const Frame *f, Grid *g) {
         for (size_t i = 0; i < f->total_pixels; i++) {
                 size_t brightnessIdx =
                     (size_t)f->pixel_buffer[i] * highContrastLen / 256;
-                g->grid_cells[i] = highContrastRamp[brightnessIdx];
+                s->screen_cells[i] = highContrastRamp[brightnessIdx];
         }
 
         return 0;

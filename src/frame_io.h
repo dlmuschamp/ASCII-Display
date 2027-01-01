@@ -1,16 +1,16 @@
 /**
  * @file frame_io.h
  * @brief Frame manager that recieves input from a file path and outputs into a
- * provided grid.
+ * provided screen.
  *
- * Provides functions to read bytes into a grid and setup ffmpeg to format
+ * Provides functions to read bytes into a screen and setup ffmpeg to format
  * inputs.
  */
 
 #ifndef FRAME_IO_H
 #define FRAME_IO_H
 
-#include "grid.h"
+#include "screen.h"
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -27,16 +27,16 @@ typedef struct {
 
 // originally read frame but going to have that as a separate functoin for
 // create
-// TODO: refactor so frame_map_to_grid instead reads the data from the current
-// frame into the char * grid buffer
+// TODO: refactor so frame_map_to_screen instead reads the data from the current
+// frame into the char * screen buffer
 /**
- * @brief loads a binary frame into the grid cells by assigning the values in
- * the grid as unsigned 8-bit integers.
+ * @brief loads a binary frame into the screen cells by assigning the values in
+ * the screen as unsigned 8-bit integers.
  *
- * @param g NOT NULL
+ * @param s NOT NULL
  * @return 0 on success, -1 on failure
  */
-int frame_map_to_grid(const Frame *f, Grid *g);
+int frame_map_to_screen(const Frame *f, screen *s);
 
 // TODO: Implement channel selection
 /**

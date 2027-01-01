@@ -1,8 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "frame_io.h"
-#include "grid.h"
+#include "screen.h"
 #include <bits/time.h>
-#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,13 +9,13 @@
 #include <time.h>
 #include <unistd.h>
 
-#define ROW_BUFFER 2  // Ensure we have room for our header and footer
+#define ROW_BUFFER 0  // Ensure we have room for our header and footer
 #define TARGET_FPS 30 // Make sure to update frame.c fps argument
 #define NS_PER_SEC 1000000000L
 
 int main(int argc, char *argv[]) {
         int exit_code = EXIT_FAILURE;
-        Grid *g = NULL;
+        screen *s = NULL;
         Frame *f = NULL;
         FILE *ffmpeg_stream = NULL;
         bool term_mode_on = false;
@@ -47,8 +46,8 @@ int main(int argc, char *argv[]) {
         }
         ws.ws_row -= ROW_BUFFER;
 
-        g = grid_create(&ws);
-        if (!g) {
+        s = screen_create(&ws);
+        if (!s) {
                 goto cleanup;
         }
 
@@ -79,7 +78,7 @@ int main(int argc, char *argv[]) {
 
         int stream_status = -1;
         while ((stream_status = frame_stream_read(f, ffmpeg_stream)) == 1) {
-                if (frame_map_to_grid(f, g) == -1 || grid_render(g)) {
+                if (frame_map_to_screen(f, s) == -1 || screen_render(s)) {
                         goto cleanup;
                 }
 
@@ -120,6 +119,6 @@ cleanup:
         }
 
         frame_destroy(f);
-        grid_destroy(g);
+        screen_destroy(s);
         return exit_code;
 }

@@ -7,7 +7,7 @@ SRC_DIR   = src
 BUILD_DIR = build
 BIN_DIR   = bin
 
-SRCS   = $(SRC_DIR)/main.c $(SRC_DIR)/grid.c $(SRC_DIR)/frame_io.c
+SRCS   = $(SRC_DIR)/main.c $(SRC_DIR)/screen.c $(SRC_DIR)/frame_io.c
 OBJS   = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 DEPS   = $(OBJS:.o=.d)
 TARGET = $(BIN_DIR)/ascii_display
